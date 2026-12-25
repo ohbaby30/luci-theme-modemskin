@@ -11,7 +11,7 @@ LUCI_DESCRIPTION:=Three switchable carrier-style LuCI layouts with shared naviga
 LUCI_PKGARCH:=all
 LUCI_DEPENDS:=+luci-base
 
-PKG_VERSION:=1.1.1
+PKG_VERSION:=1.1.2
 PKG_RELEASE:=
 
 PKG_LICENSE:=MIT
