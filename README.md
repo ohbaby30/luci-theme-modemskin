@@ -10,7 +10,7 @@
 [![Downloads](https://img.shields.io/github/downloads/ohbaby30/luci-theme-modemskin/total?label=Downloads&color=F08030)](https://github.com/ohbaby30/luci-theme-modemskin/releases)
 [![License](https://img.shields.io/github/license/ohbaby30/luci-theme-modemskin?label=License&color=5CB6C9)](LICENSE)
 
-[界面预览](#界面预览) · [功能特性](#功能特性) · [安装](#安装) · [使用](#使用) · [常见问题](#常见问题) · [从源码构建](#从源码构建)
+[界面预览](#界面预览) · [功能特性](#功能特性) · [安装](#安装) · [使用](#使用) · [常见问题](#常见问题)
 
 </div>
 
@@ -108,20 +108,6 @@ apk del luci-theme-modemskin
 若仍在使用 ModemSkin，卸载时会自动切换到其他已安装的主题；没有可用主题时会中止卸载，避免管理界面无法访问。
 
 </details>
-
-## 从源码构建
-
-需要 Docker、Node.js 22 和 `curl`。输出目录必须是源码目录之外的绝对路径：
-
-```sh
-git clone https://github.com/ohbaby30/luci-theme-modemskin.git
-cd luci-theme-modemskin
-sh scripts/build-in-docker.sh "$(dirname "$PWD")/modemskin-build" both
-```
-
-最后一个参数可选 `apk`、`ipk` 或 `both`。
-
-使用 OpenWrt SDK 或完整源码编译时，请将整个仓库克隆到源码树的 `package/` 目录，并先安装 `luci` feed。
 
 ## 致谢与许可
 
