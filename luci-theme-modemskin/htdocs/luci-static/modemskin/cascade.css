@@ -1344,7 +1344,7 @@ body:has(#loginwrap) {
 
 #loginbox {
 	width: 500px;
-	height: 275px;
+	min-height: 275px;
 	max-width: 100%;
 	background: #427594;
 	border: 4px solid #147FBF;
@@ -1408,6 +1408,7 @@ body:has(#loginwrap) {
 #loginbox .login-actions {
 	text-align: center;
 	margin-top: 16px;
+	margin-bottom: 26px;   /* Keeps the pinned error line clear of the button */
 }
 
 #loginbox .login-btn {
@@ -1436,6 +1437,25 @@ body:has(#loginwrap) {
 	color: #FFD7D2;
 	font-size: 12px;
 }
+
+/* Login plugin challenges (LuCI auth plugins) */
+#loginbox .login-extra,
+#loginbox .login-message {
+	max-width: 380px;
+	margin: 8px auto;
+	padding: 0 12px;
+	text-align: center;
+	color: #FFF;
+	font-size: 12px;
+	line-height: 18px;
+	overflow-wrap: anywhere;
+}
+
+#loginbox .login-message.warning { font-weight: bold; }
+
+html[data-ct-skin="unicom"] #loginbox .login-extra,
+html[data-ct-skin="unicom"] #loginbox .login-message { color: #555; }
+html[data-ct-skin="unicom"] #loginbox .login-message.warning { color: #ad173f; }
 
 #loginfoot {
 	margin-top: 14px;

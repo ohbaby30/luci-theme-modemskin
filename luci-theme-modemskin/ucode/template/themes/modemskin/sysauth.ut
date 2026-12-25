@@ -22,7 +22,29 @@
 				<input name="luci_password" id="luci_password" type="password" autocomplete="current-password">
 			</div>
 
-			{% if (fuser): %}
+			{# Extra challenges supplied by LuCI login plugins (e.g. one-time codes). #}
+			{% for (let field in (auth_fields ?? [])): %}
+			<div class="login-row">
+				<label for="{{ entityencode(field.name, true) }}">{{ entityencode(_(field.label ?? field.name)) }}：</label>
+				<input name="{{ entityencode(field.name, true) }}" id="{{ entityencode(field.name, true) }}" type="{{ entityencode(field.type ?? 'text', true) }}"
+				       {% for (let attr in [ 'placeholder', 'inputmode', 'pattern', 'maxlength', 'autocomplete' ]): if (field[attr]): %}
+				       {{ attr }}="{{ entityencode(`${field[attr]}`, true) }}"
+				       {% endif; endfor %}
+				       {{ field.required ? 'required' : '' }}>
+			</div>
+			{% endfor %}
+			{% if (auth_html): %}
+			<div class="login-extra">{{ auth_html }}</div>
+			{% endif %}
+			{% for (let asset in (auth_assets ?? [])): if (asset.type == 'script'): %}
+			<script src="{{ entityencode(asset.src, true) }}"></script>
+			{% endif; endfor %}
+
+			{% if (auth_message): %}
+			<div class="login-message{{ auth_plugin ? ' warning' : '' }}" role="{{ auth_plugin ? 'alert' : 'status' }}">{{ entityencode(auth_message) }}</div>
+			{% endif %}
+			{# auth_plugin is only set once the password itself was accepted. #}
+			{% if (fuser && !auth_plugin): %}
 			<div class="login-error">{{ _('Invalid username and/or password! Please try again.') }}</div>
 			{% endif %}
 

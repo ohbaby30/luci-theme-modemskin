@@ -1,7 +1,8 @@
 #
 # luci-theme-modemskin - 光猫/家庭网关风格 LuCI 主题
 #
-# 放置于 OpenWrt/LuCI 源码树的 feeds/luci/themes/ 下即可编译。
+# 将整个仓库（含根目录许可文件）克隆到 OpenWrt 源码树的 package/ 下编译，
+# 并先安装 luci feed；不要只复制本目录，否则会缺少许可文件。
 #
 include $(TOPDIR)/rules.mk
 
