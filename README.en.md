@@ -36,21 +36,16 @@ One theme with three authentic ISP optical-modem skins (China Telecom, China Uni
 
 If you run OpenWrt or ImmortalWrt on a home gateway or side router, you may prefer a low-profile admin UI that blends in like a standard ISP optical modem rather than a developer dashboard.
 
-Compared with upstream [luci-theme-ctmodem](https://github.com/hakureiyuyuko/luci-theme-ctmodem), ModemSkin introduces four key improvements:
-
-- **Three carrier skins with synced login screen**: Extends the Telecom layout with complete China Unicom and China Mobile skins, keeping the login page matched to your saved skin.
-- **Zero-reload live preview**: Switching skins from the top-right bar applies immediately without reloading, preserving unsaved form inputs, active tabs, and open modals until you choose to save.
-- **Modern ucode LuCI & dual package formats**: Built natively for OpenWrt / ImmortalWrt 23.05–25.12 ucode LuCI, shipping both IPK (`opkg`) and APK (`apk`) packages for every release.
-- **Zero background daemons & safe removal**: No extra background services or listening ports; uninstalling while active automatically falls back to another installed theme so you never lose Web UI access.
+Building on the Telecom-only upstream [luci-theme-ctmodem](https://github.com/hakureiyuyuko/luci-theme-ctmodem), ModemSkin expands to all three Chinese carriers (Telecom, Unicom, and Mobile), targets modern ucode LuCI (OpenWrt / ImmortalWrt 23.05–25.12) with both IPK and APK packages, and adds zero-reload live preview plus safe theme fallback on removal.
 
 ## Features
 
-- **Three skins in one**: Switch between Telecom, Unicom, and Mobile from the top-right bar; the login page follows your saved choice.
-- **Zero-reload preview**: Preserves form inputs, tabs, and modal dialogs while previewing; save only when satisfied.
+- **Three skins in one**: Switch between China Telecom, China Unicom, and China Mobile from the top-right bar; the login screen follows your saved choice.
+- **Zero-reload preview**: Preview skins instantly without reloading, preserving unsaved form inputs, active tabs, and open modals until you save.
 - **Full LuCI navigation**: Respects LuCI menus and account ACLs, compatible with both JS views and Lua / CBI pages.
 - **Login verification support**: Preserves extra login fields (such as CAPTCHA) provided by LuCI authentication plugins.
 - **Responsive layout**: Adapts cleanly to desktop and mobile screens across forms, logs, and dropdown controls.
-- **Lightweight footprint**: No extra daemons; skin assets load on demand.
+- **Lightweight & safe removal**: No extra background daemons and on-demand asset loading; uninstalling while active automatically falls back to another installed theme to prevent Web UI lockout.
 
 ## Compatibility
 
