@@ -1,12 +1,58 @@
 /* ModemSkin · Mobile appearance. MIT. */
-html[data-ct-skin="mobile"] { --ont-orange:#5cb6c9; --ont-orange-d:#378b9d; --ont-orange-l:#a1d7e1; --ont-blue:#333c43; --ont-blue-d:#273038; --ont-link:#267989; }
+/* 移动皮肤语义变量：青色主色 + 深灰导航，按钮/下拉/徽章全部跟随，杜绝串色 */
+html[data-ct-skin="mobile"] {
+	--ont-orange:#5cb6c9;
+	--ont-orange-d:#378b9d;
+	--ont-orange-l:#a1d7e1;
+	--ont-blue:#333c43;
+	--ont-blue-d:#273038;
+	--ont-blue-l:#4a5761;
+	--ont-link:#267989;
+	--ont-link-h:#378b9d;
+	--ont-nav-hover:#fff18a;
+	--ont-active-link:#fff18a;
+	--ont-focus-border:#378b9d;
+	--ont-focus-ring:#a1d7e1;
+	--ont-focus-outline:#267989;
+	--ont-selection-bg:#d3f2f8;
+	--ont-btn-primary-bg:#5cb6c9;
+	--ont-btn-primary-hover-bg:#378b9d;
+	--ont-btn-primary-border:#4aa4b6;
+	--ont-btn-primary-hover-border:#2c7384;
+	--ont-btn-primary-color:#fff;
+	--ont-btn-primary-hover-color:#fff;
+	--ont-btn-positive-bg:var(--ont-btn-primary-bg);
+	--ont-btn-positive-hover-bg:var(--ont-btn-primary-hover-bg);
+	--ont-btn-positive-border:var(--ont-btn-primary-border);
+	--ont-btn-positive-hover-border:var(--ont-btn-primary-hover-border);
+	--ont-btn-positive-color:var(--ont-btn-primary-color);
+	--ont-btn-positive-hover-color:var(--ont-btn-primary-hover-color);
+	--ont-btn-action-bg:linear-gradient(#f2fbfd,#d9eef3);
+	--ont-btn-action-hover-bg:linear-gradient(#fff,#e7f5f8);
+	--ont-btn-action-border:#9fc9d2;
+	--ont-btn-action-hover-border:#5cb6c9;
+	--ont-btn-action-color:#267989;
+	--ont-btn-action-hover-color:#267989;
+	--ont-btn-secondary-bg:linear-gradient(#f5f6f7,#e2e5e8);
+	--ont-btn-secondary-hover-bg:linear-gradient(#fff,#eef0f2);
+	--ont-btn-secondary-border:#b6bcc0;
+	--ont-btn-secondary-hover-border:#333c43;
+	--ont-btn-secondary-color:#444c52;
+	--ont-btn-secondary-hover-color:#333c43;
+	--ont-dropdown-hover-bg:#e3f4f7;
+	--ont-dropdown-selected-bg:#5cb6c9;
+	--ont-dropdown-selected-color:#fff;
+	--ont-indicator-bg:rgba(255,255,255,.16);
+	--ont-indicator-border:rgba(255,255,255,.55);
+	--ont-indicator-color:#fff;
+}
 html[data-ct-skin="mobile"] #page { box-shadow:none; background:#fafafa; }
-html[data-ct-skin="mobile"] #gwhead { background:#5cb6c9; height:68px; }
-html[data-ct-skin="mobile"] .ct-wordmark { display:block; position:absolute; left:27px; top:15px; color:#fff; line-height:1.2; }
+html[data-ct-skin="mobile"] #gwhead { background:#5cb6c9; height:auto; min-height:68px; display:flex; align-items:center; gap:14px; padding:8px 20px; overflow:visible; }
+html[data-ct-skin="mobile"] .ct-wordmark { display:block; position:static; flex:0 0 auto; color:#fff; line-height:1.2; }
 html[data-ct-skin="mobile"] .ct-brand-mobile { display:block; }
 html[data-ct-skin="mobile"] .ct-wordmark strong { font:700 22px Arial,"PingFang SC",sans-serif; padding-right:10px; }
 html[data-ct-skin="mobile"] .ct-wordmark small { color:#e7f8fa; font:12px Arial; }
-html[data-ct-skin="mobile"] #userbar { height:24px; color:white; padding:0 20px; font-size:11px; }
+html[data-ct-skin="mobile"] #userbar { position:static; margin-left:auto; height:auto; min-height:24px; line-height:22px; color:white; padding:0; font-size:11px; flex-wrap:wrap; justify-content:flex-end; }
 html[data-ct-skin="mobile"] #userbar .prov { font-weight:normal; color:white; }
 html[data-ct-skin="mobile"] #userbar .prov-val { color:white; font-weight:normal; }
 html[data-ct-skin="mobile"] #userbar .userlinks { font-weight:normal; }
@@ -43,7 +89,7 @@ html[data-ct-skin="mobile"] .cbi-input-text,html[data-ct-skin="mobile"] .cbi-inp
 html[data-ct-skin="mobile"] .cbi-tabmenu { background:none; border-bottom:1px solid #ccc; }
 html[data-ct-skin="mobile"] .cbi-tabmenu li a { color:#555; background:none; }
 html[data-ct-skin="mobile"] .cbi-tabmenu li.cbi-tab a { color:#fff; background:#5cb6c9; border-top-color:#5cb6c9; }
-html[data-ct-skin="mobile"] .cbi-button-positive,html[data-ct-skin="mobile"] .cbi-button-save,html[data-ct-skin="mobile"] .cbi-button-apply { background:#5cb6c9; color:white; border-color:#5cb6c9; }
+/* 按钮配色已由上方语义变量统一提供（含拆分按钮与 hover 态），无需单独覆盖 */
 html[data-ct-skin="mobile"] #gwfooter { background:#5cb6c9; height:16px; border:0; }
 html[data-ct-skin="mobile"] #gwfooter::before { display:none; }
 html[data-ct-skin="mobile"] #gwcopy { background:#fff; color:#888; font-size:11px; }
@@ -57,11 +103,10 @@ html[data-ct-skin="mobile"] #loginbox .login-btn { background:#5cb6c9; color:whi
 html[data-ct-skin="mobile"] #loginbox .login-actions { margin-bottom:30px; }
 html[data-ct-skin="mobile"] #loginbox .login-error { position:static; color:#b11e1e; margin:8px; }
 @media(max-width:900px) {
- html[data-ct-skin="mobile"] #gwhead { height:72px; }
- html[data-ct-skin="mobile"] .ct-wordmark { left:14px; top:12px; }
+ html[data-ct-skin="mobile"] #gwhead { min-height:72px; padding:8px 14px; gap:10px; }
  html[data-ct-skin="mobile"] .ct-wordmark strong { font-size:20px; }
  html[data-ct-skin="mobile"] .ct-wordmark small { font-size:10px; }
- html[data-ct-skin="mobile"] #userbar { padding:0 14px; }
+ html[data-ct-skin="mobile"] #userbar { padding:0; }
  html[data-ct-skin="mobile"] #userbar .prov { display:block; }
  html[data-ct-skin="mobile"] #userbar .userlinks { margin-left:auto; }
  html[data-ct-skin="mobile"] #topmenu { height:100px; gap:0; padding:5px 6px 8px; justify-content:flex-start; }

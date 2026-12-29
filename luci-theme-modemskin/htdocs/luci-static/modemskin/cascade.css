@@ -4,7 +4,9 @@
  * License: MIT
  */
 
-/* ---------- 基础 ---------- */
+/* ---------- 基础 ----------
+ * 皮肤语义变量：telecom.css / unicom.css / mobile.css 只覆写这里的变量，
+ * cascade.css 不再硬编码任何运营商专属颜色，杜绝三套皮肤串色。 */
 :root {
 	--ont-orange: #EF8218;
 	--ont-orange-d: #D9700A;
@@ -25,6 +27,75 @@
 	--ont-green: #1C7A3E;
 	--ont-radius: 2px;
 	--ont-font: "宋体", SimSun, "Songti SC", "Noto Serif CJK SC", Tahoma, Arial, sans-serif;
+
+	/* 控件基准高度：input / select / .cbi-select / .cbi-dropdown / .btn / .cbi-button 共用 */
+	--ont-control-h: 26px;
+
+	/* 主色 / 焦点框 / 文本选中 */
+	--ont-focus-border: #EF8218;
+	--ont-focus-ring: #F6BE84;
+	--ont-focus-outline: #0B4FA8;
+	--ont-selection-bg: #FFD9AE;
+	--ont-active-link: #B54B00;
+	--ont-nav-hover: #F0422A;
+
+	/* 默认按钮 */
+	--ont-btn-bg: #EFEFEF url(img/button_bg.gif) repeat-x left top;
+	--ont-btn-hover-bg: linear-gradient(#FFF, #EFEFEF);
+	--ont-btn-border: #9B9B9B;
+	--ont-btn-hover-border: #7E7E7E;
+	--ont-btn-color: #111;
+	--ont-btn-hover-color: #000;
+
+	/* 主按钮（保存并应用 / primary / important） */
+	--ont-btn-primary-bg: linear-gradient(#FFA04A, #EF8218);
+	--ont-btn-primary-hover-bg: linear-gradient(#FFB268, #F08A24);
+	--ont-btn-primary-border: #C96A0C;
+	--ont-btn-primary-hover-border: #B25F0A;
+	--ont-btn-primary-color: #FFF;
+	--ont-btn-primary-hover-color: #FFF;
+
+	/* 肯定按钮（保存 / positive / save / add / fieldadd） */
+	--ont-btn-positive-bg: var(--ont-btn-primary-bg);
+	--ont-btn-positive-hover-bg: var(--ont-btn-primary-hover-bg);
+	--ont-btn-positive-border: var(--ont-btn-primary-border);
+	--ont-btn-positive-hover-border: var(--ont-btn-primary-hover-border);
+	--ont-btn-positive-color: var(--ont-btn-primary-color);
+	--ont-btn-positive-hover-color: var(--ont-btn-primary-hover-color);
+
+	/* 危险按钮（negative / remove / reset / danger） */
+	--ont-btn-danger-bg: linear-gradient(#F6A08C, #E2543A);
+	--ont-btn-danger-hover-bg: linear-gradient(#F8B0A0, #E66A50);
+	--ont-btn-danger-border: #B8452F;
+	--ont-btn-danger-hover-border: #9E3826;
+	--ont-btn-danger-color: #FFF;
+	--ont-btn-danger-hover-color: #FFF;
+
+	/* 动作按钮（action / edit / info） */
+	--ont-btn-action-bg: linear-gradient(#F7FBFF, #E2EDF4);
+	--ont-btn-action-hover-bg: linear-gradient(#FFF, #EDF4F9);
+	--ont-btn-action-border: #9FB4C2;
+	--ont-btn-action-hover-border: #7E96A6;
+	--ont-btn-action-color: #24425A;
+	--ont-btn-action-hover-color: #1B3346;
+
+	/* 次要按钮（secondary / reload / link / neutral / download / find / up / down） */
+	--ont-btn-secondary-bg: linear-gradient(#F0F5F8, #D9E4EB);
+	--ont-btn-secondary-hover-bg: linear-gradient(#FFF, #EDF4F9);
+	--ont-btn-secondary-border: #9FB4C2;
+	--ont-btn-secondary-hover-border: #7E96A6;
+	--ont-btn-secondary-color: #24425A;
+	--ont-btn-secondary-hover-color: #1B3346;
+
+	/* 下拉高亮 */
+	--ont-dropdown-hover-bg: #FDEBD8;
+	--ont-dropdown-selected-bg: #EF8218;
+	--ont-dropdown-selected-color: #FFF;
+
+	/* 指示器徽章 */
+	--ont-indicator-bg: #FFF4DC;
+	--ont-indicator-border: #B76A16;
+	--ont-indicator-color: #713C00;
 }
 
 * { box-sizing: border-box; }
@@ -44,7 +115,7 @@ body {
 	flex-direction: column;
 }
 
-::selection { background: #FFD9AE; }
+::selection { background: var(--ont-selection-bg); }
 
 a { color: var(--ont-link); text-decoration: none; cursor: pointer; }
 a:hover { color: var(--ont-link-h); text-decoration: underline; }
@@ -274,7 +345,7 @@ code, pre, kbd, samp {
 
 #topmenu > li > a:hover {
 	text-decoration: none;
-	color: #F0422A;      /* Hover color */
+	color: var(--ont-nav-hover);      /* Hover color */
 }
 #topmenu > li.active > a {
 	background: var(--ont-blue);
@@ -362,7 +433,7 @@ code, pre, kbd, samp {
 	white-space: nowrap;
 }
 
-#leftmenu > li > a:hover { color: #F0422A; text-decoration: underline; }
+#leftmenu > li > a:hover { color: var(--ont-nav-hover); text-decoration: underline; }
 #leftmenu > li.active { background: var(--ont-orange); }
 #leftmenu > li.active > a { color: #FFF; font-weight: bold; text-decoration: none; }
 #leftmenu:empty { display: none; }
@@ -545,7 +616,7 @@ code, pre, kbd, samp {
 	background: #FFF;
 	border: 1px solid #AFAFAF;
 	border-radius: 0;
-	height: 22px;
+	height: var(--ont-control-h);
 	line-height: 20px;
 	padding: 0 4px;
 	vertical-align: middle;
@@ -566,7 +637,7 @@ code, pre, kbd, samp {
 	width: 100%;
 }
 
-.cbi-value-field select { height: 22px; padding: 0 2px; }
+.cbi-value-field select { height: var(--ont-control-h); padding: 0 2px; }
 
 .cbi-value-field input[type="text"], .cbi-value-field input[type="password"],
 .cbi-input-text, .cbi-input-password { width: 220px; }
@@ -579,8 +650,8 @@ input.cbi-input-text.wide, .cbi-input-text[style*="100%"] { width: 100%; }
 }
 
 .cbi-value-field input:focus, .cbi-value-field select:focus, .cbi-value-field textarea:focus {
-	border-color: #EF8218;
-	outline: 1px solid #F6BE84;
+	border-color: var(--ont-focus-border);
+	outline: 1px solid var(--ont-focus-ring);
 	outline-offset: -2px;
 }
 
@@ -594,19 +665,63 @@ input.cbi-input-text.wide, .cbi-input-text[style*="100%"] { width: 100%; }
 	background: #FFF6F5;
 }
 
-/* 按钮 */
+/* 表单校验错误 */
+.cbi-value-error input,
+.cbi-value-error .cbi-input-text,
+.cbi-value-error .cbi-input-password {
+	border-color: #D9534F !important;
+	background: #FFF6F5;
+	color: #C0392B;
+}
+
+.cbi-section-error {
+	border: 1px solid #E2543A;
+	border-radius: var(--ont-radius);
+	background-color: #FCEDEB;
+	padding: 5px 8px;
+	margin: 0 0 8px;
+}
+
+.cbi-section-error ul { margin: 0 0 0 20px; }
+
+.cbi-section-error ul li {
+	color: #C0392B;
+	font-weight: bold;
+}
+
+/* 控件组：密码显示/隐藏、复制/生成等按钮与输入框零缝隙拼接 */
+.control-group {
+	display: inline-flex;
+	align-items: stretch;
+	gap: 0.2em;
+	max-width: 100%;
+}
+
+.control-group > .btn,
+.control-group > .cbi-button {
+	margin: 0;
+}
+
+.control-group > input + :not(input):not(select),
+.control-group > select + :not(input):not(select) {
+	margin: 0 0 0 calc(-0.2em - 2px);
+	border-radius: 0 var(--ont-radius) var(--ont-radius) 0;
+	padding: 0 6px;
+}
+
+/* 按钮：基准 + 语义配色（配色全部来自皮肤变量） */
 #loginbox button,
 .btn,
 .cbi-button {
 	font-family: var(--ont-font);
 	font-size: 12px;
-	color: #111;
-	background: #EFEFEF url(img/button_bg.gif) repeat-x left top;
+	color: var(--ont-btn-color);
+	background: var(--ont-btn-bg);
 	background-size: 100% 100%;
-	border: 1px solid #9B9B9B;
+	border: 1px solid var(--ont-btn-border);
 	border-radius: var(--ont-radius);
 	height: auto;
-	min-height: 24px;
+	min-height: var(--ont-control-h);
 	line-height: 20px;
 	padding: 1px 12px;
 	cursor: pointer;
@@ -618,60 +733,187 @@ input.cbi-input-text.wide, .cbi-input-text[style*="100%"] { width: 100%; }
 	justify-content: center;
 }
 
+/* Lua 兼容插件（如 PassWall2）常用 <input type="button|submit" class="btn cbi-button">，
+ * 替换元素不适合 inline-flex，统一为 inline-block 与等高，确保与 <button> 像素齐平 */
+input.btn,
+input.cbi-button {
+	display: inline-block;
+	height: var(--ont-control-h);
+	line-height: calc(var(--ont-control-h) - 4px);
+	padding: 0 12px;
+	width: auto;
+}
+
 #loginbox button:hover, .btn:hover, .cbi-button:hover {
-	background: linear-gradient(#FFF, #EFEFEF);
-	border-color: #7E7E7E;
-	color: #000;
+	background: var(--ont-btn-hover-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-hover-border);
+	color: var(--ont-btn-hover-color);
 	text-decoration: none;
 }
 
-.btn:active, .cbi-button:active { background: linear-gradient(#DBDBDB, #EFEFEF); }
+.btn:active, .cbi-button:active {
+	background: var(--ont-btn-hover-bg);
+	background-size: 100% 100%;
+}
 .btn[disabled], .cbi-button[disabled] { opacity: .6; cursor: not-allowed; }
 
-/* 主按钮：橙色 */
-.btn.primary, .cbi-button-apply, .cbi-button-save,
-.cbi-button-positive, .btn.important {
-	background: linear-gradient(#FFA04A, #EF8218);
-	border-color: #C96A0C;
-	color: #FFF;
+/* 尺寸变体 */
+.btn.large {
+	font-size: 14px;
+	line-height: 22px;
+	padding: 3px 16px;
+	min-height: 32px;
+}
+
+.btn.small {
+	font-size: 11px;
+	line-height: 16px;
+	padding: 0 8px;
+	min-height: 20px;
+}
+
+/* 主按钮（primary / important / apply） */
+.btn.primary, .btn.important,
+.cbi-button-apply,
+.cbi-button-action.important {
+	background: var(--ont-btn-primary-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-primary-border);
+	color: var(--ont-btn-primary-color);
 	font-weight: bold;
 }
 
-.cbi-button-action {
-	background: linear-gradient(#F7FBFF, #E2EDF4);
-	border-color: #9FB4C2;
-	color: #24425A;
+.btn.primary:hover, .btn.important:hover,
+.cbi-button-apply:hover,
+.cbi-button-action.important:hover {
+	background: var(--ont-btn-primary-hover-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-primary-hover-border);
+	color: var(--ont-btn-primary-hover-color);
 }
 
-.cbi-button-action:hover {
-	background: linear-gradient(#FFF, #EDF4F9);
-	border-color: #7E96A6;
-}
-
-.btn.primary:hover, .cbi-button-apply:hover,
-.cbi-button-save:hover, .cbi-button-positive:hover {
-	background: linear-gradient(#FFB268, #F08A24);
-	border-color: #B25F0A;
-	color: #FFF;
-}
-
-/* 危险按钮：红 */
-.cbi-button-negative, .cbi-button-remove, .btn.danger, .btn.error {
-	background: linear-gradient(#F6A08C, #E2543A);
-	border-color: #B8452F;
-	color: #FFF;
+/* 肯定按钮（save / positive / add / fieldadd / success） */
+.cbi-button-save,
+.cbi-button-positive,
+.cbi-button-add,
+.cbi-button-fieldadd,
+.btn.success {
+	background: var(--ont-btn-positive-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-positive-border);
+	color: var(--ont-btn-positive-color);
 	font-weight: bold;
 }
 
-.cbi-button-negative:hover, .cbi-button-remove:hover, .btn.danger:hover {
-	background: linear-gradient(#F8B0A0, #E66A50);
-	color: #FFF;
+.cbi-button-save:hover,
+.cbi-button-positive:hover,
+.cbi-button-add:hover,
+.cbi-button-fieldadd:hover,
+.btn.success:hover {
+	background: var(--ont-btn-positive-hover-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-positive-hover-border);
+	color: var(--ont-btn-positive-hover-color);
 }
 
-/* 次要按钮：蓝灰 */
-.cbi-button-reload, .cbi-button-link, .btn.secondary {
-	background: linear-gradient(#F0F5F8, #D9E4EB);
-	border-color: #9FB4C2;
+/* 危险按钮：negative / remove / reset / danger（含 .important 组合权重覆盖） */
+.cbi-button-negative,
+.cbi-button-negative.important,
+.btn.cbi-button-negative.important,
+.cbi-button-remove,
+.cbi-button-reset,
+.cbi-section-remove .cbi-button,
+.btn.danger,
+.btn.error {
+	background: var(--ont-btn-danger-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-danger-border);
+	color: var(--ont-btn-danger-color);
+	font-weight: bold;
+}
+
+.cbi-button-negative:hover,
+.cbi-button-negative.important:hover,
+.btn.cbi-button-negative.important:hover,
+.cbi-button-remove:hover,
+.cbi-button-reset:hover,
+.cbi-section-remove .cbi-button:hover,
+.btn.danger:hover,
+.btn.error:hover {
+	background: var(--ont-btn-danger-hover-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-danger-hover-border);
+	color: var(--ont-btn-danger-hover-color);
+}
+
+/* 动作按钮：action / edit / info */
+.cbi-button-action,
+.cbi-button-edit,
+.btn.info {
+	background: var(--ont-btn-action-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-action-border);
+	color: var(--ont-btn-action-color);
+}
+
+.cbi-button-action:hover,
+.cbi-button-edit:hover,
+.btn.info:hover {
+	background: var(--ont-btn-action-hover-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-action-hover-border);
+	color: var(--ont-btn-action-hover-color);
+}
+
+/* 次要按钮：secondary / reload / link / neutral / download / find / up / down / drag-handle */
+.btn.secondary,
+.cbi-button-reload,
+.cbi-button-link,
+.cbi-button-neutral,
+.cbi-button-download,
+.cbi-button-find,
+.cbi-button-up,
+.cbi-button-down,
+.cbi-button.drag-handle {
+	background: var(--ont-btn-secondary-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-secondary-border);
+	color: var(--ont-btn-secondary-color);
+}
+
+.btn.secondary:hover,
+.cbi-button-reload:hover,
+.cbi-button-link:hover,
+.cbi-button-neutral:hover,
+.cbi-button-download:hover,
+.cbi-button-find:hover,
+.cbi-button-up:hover,
+.cbi-button-down:hover,
+.cbi-button.drag-handle:hover {
+	background: var(--ont-btn-secondary-hover-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-secondary-hover-border);
+	color: var(--ont-btn-secondary-hover-color);
+}
+
+/* 页面底栏主次关系（与上游 bootstrap 一致）：
+ * 「保存并应用」后或「取消」后的「保存」退为描边次要态 */
+.cbi-page-actions .cbi-button-apply + .cbi-button-save,
+.cbi-page-actions .cbi-button-negative + .cbi-button-save {
+	background: var(--ont-btn-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-positive-border);
+	color: var(--ont-btn-positive-border);
+	font-weight: normal;
+}
+
+.cbi-page-actions .cbi-button-apply + .cbi-button-save:hover,
+.cbi-page-actions .cbi-button-negative + .cbi-button-save:hover {
+	background: var(--ont-btn-hover-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-positive-hover-border);
+	color: var(--ont-btn-positive-hover-border);
 }
 
 /* 底部操作栏 */
@@ -682,6 +924,23 @@ input.cbi-input-text.wide, .cbi-input-text[style*="100%"] { width: 100%; }
 	text-align: right;
 }
 
+.cbi-page-actions::after {
+	display: table;
+	content: "";
+	clear: both;
+}
+
+.cbi-page-actions > * { vertical-align: middle; }
+
+.cbi-page-actions > form { display: inline; margin: 0; }
+
+/* 非主操作按钮靠左，与右侧「保存并应用 / 保存」分列 */
+.cbi-page-actions > :not([method="post"]):not(.cbi-button-apply):not(.cbi-button-negative):not(.cbi-button-save):not(.cbi-button-reset) {
+	float: left;
+	margin-right: 6px;
+}
+
+/* 区块级操作栏（块级）：保留灰底 */
 .cbi-section-actions {
 	padding: 6px 8px;
 	text-align: right;
@@ -689,7 +948,19 @@ input.cbi-input-text.wide, .cbi-input-text[style*="100%"] { width: 100%; }
 	background: #FAFAFA;
 }
 
-.cbi-section-create { padding: 6px 8px; border-top: 1px solid var(--ont-border-l); }
+.cbi-optionals,
+.cbi-section-create {
+	padding: 6px 8px;
+	border-top: 1px solid var(--ont-border-l);
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	width: 100%;
+}
+
+.cbi-section-create > * { flex: 0 1 auto; }
+.cbi-section-create > * > input { width: 100%; }
 
 /* 表格 */
 .table {
@@ -729,14 +1000,115 @@ input.cbi-input-text.wide, .cbi-input-text[style*="100%"] { width: 100%; }
 
 .cbi-section-table .tr.cbi-section-table-descr .th { font-weight: normal; color: #666; }
 
-/* 两列表格：左侧标签列灰底（状态页、系统信息等） */
-.table .tr > .td:first-child:has(+ .td:last-child) {
+/* 两列表格：左侧标签列灰底（状态页、系统信息等）
+ * 末列是操作列（.cbi-section-actions）时不得误伤首列 */
+.table .tr > .td:first-child:not(.cbi-section-actions):has(+ .td:last-child:not(.cbi-section-actions)) {
 	background: #F4F4F4;
 	font-weight: bold;
 	color: #333;
 	width: 34%;
 }
 .cbi-rowstyle-2 { background: #FAFAFA; }
+
+/* 表格操作列：紧凑右对齐，与块级 .cbi-section-actions 区分 */
+.td.cbi-section-actions {
+	background: none;
+	border-top: 0;
+	padding: 4px 6px;
+	text-align: right;
+	vertical-align: middle;
+	width: 1%;
+	white-space: nowrap;
+}
+
+.td.cbi-section-actions > * {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 2px;
+}
+
+.td.cbi-section-actions > form,
+.td.cbi-section-actions > * > form {
+	display: inline-flex;
+	margin: 0;
+}
+
+.td.cbi-section-actions > :not(.cbi-dropdown) > *,
+.td.cbi-section-actions > * > form > * {
+	flex: 0 0 auto;
+	margin: 0 1px;
+}
+
+.td.cbi-section-actions .cbi-button {
+	padding: 0 8px;
+	margin: 0 1px;
+}
+
+/* 表格通用对齐 / 拖拽 / 排序类 */
+.top { vertical-align: top !important; }
+.middle, .valign-middle, .table.valign-middle .td { vertical-align: middle !important; }
+.bottom { vertical-align: bottom !important; }
+.pull-left { float: left; }
+
+.tr.drag-over-above,
+.tr.drag-over-below {
+	border-top: 2px solid #0069D6;
+}
+
+.tr.drag-over-below {
+	border-top: 0;
+	border-bottom: 2px solid #0069D6;
+}
+
+th[data-sortable-row] { cursor: pointer; }
+th[data-sort-direction="asc"]::after { content: "\a0\25b2"; }
+th[data-sort-direction="desc"]::after { content: "\a0\25bc"; }
+
+/* 表格内输入控件宽度约束 */
+.table.cbi-section-table input[type="password"],
+.table.cbi-section-table input[type="text"],
+.table.cbi-section-table textarea,
+.table.cbi-section-table select,
+.table.cbi-section-table .cbi-select {
+	width: 100%;
+	min-width: auto;
+}
+
+.table.cbi-section-table .td[data-widget="CBI.Value"] input[type="text"],
+.table.cbi-section-table .td[data-widget="CBI.FolderSelect"] input[type="text"] {
+	min-width: 10em;
+}
+
+.table.cbi-section-table .td[data-name$="_mask"] input[type="text"] {
+	width: 5em;
+	min-width: 5em;
+}
+
+.table.cbi-section-table .td .cbi-dropdown:not(.btn):not(.cbi-button) {
+	width: 100%;
+	min-width: 8em;
+	max-width: 14em;
+}
+
+.table.cbi-section-table .td.cbi-section-table-cell {
+	white-space: nowrap;
+	text-align: right;
+}
+
+.table.cbi-section-table .td.cbi-section-table-cell select,
+.table.cbi-section-table .td.cbi-section-table-cell .cbi-select {
+	width: inherit;
+}
+
+.tr.table-titles,
+.tr.cbi-section-table-titles {
+	font-weight: bold;
+	background: var(--ont-grey-bar);
+}
+
+.cbi-title-ref { color: var(--ont-link); }
+.cbi-title-ref::after { content: " \279a"; }
 
 /* 标签页 */
 .cbi-tabmenu, .tabs {
@@ -819,7 +1191,7 @@ input.cbi-input-text.wide, .cbi-input-text[style*="100%"] { width: 100%; }
 .alert-message.notice { background: #F2F7FB; border-color: #B7CBDC; color: #24425A; }
 
 /* 标签 */
-.label, .ifacebadge, .zonebadge {
+.label, .zonebadge {
 	display: inline-block;
 	padding: 0 6px;
 	line-height: 18px;
@@ -839,6 +1211,65 @@ input.cbi-input-text.wide, .cbi-input-text[style*="100%"] { width: 100%; }
 .label.notice { background: #F2F7FB; border-color: #B7CBDC; }
 
 .label a, .ifacebadge a { color: inherit; }
+
+/* 防火墙区域徽章与转发关系 */
+.zonebadge > em,
+.zonebadge > strong {
+	margin: 0 2px;
+	display: inline-block;
+}
+
+.zonebadge input {
+	width: 6em;
+	height: var(--ont-control-h);
+}
+
+.zonebadge > .ifacebadge { margin-left: 2px; }
+
+.zonebadge-empty {
+	border: 1px dashed #AAA;
+	background: none;
+	color: #AAA;
+	font-style: italic;
+	font-size: 11px;
+}
+
+.zonebadge .cbi-tooltip {
+	padding: 1px;
+	background: inherit;
+	margin: -1.6em 0 0 -5px;
+	border-radius: var(--ont-radius);
+	pointer-events: none;
+	box-shadow: 0 0 3px #444;
+}
+
+.zonebadge .cbi-tooltip > * {
+	margin: 1px;
+	z-index: 2;
+	position: relative;
+}
+
+.zone-forwards {
+	display: flex;
+	flex-wrap: nowrap;
+}
+
+.zone-forwards > * {
+	flex: 1 1 40%;
+	padding: 1px;
+	overflow-wrap: anywhere;
+}
+
+.zone-forwards > span {
+	flex-basis: 10%;
+	text-align: center;
+}
+
+.zone-forwards .zone-src,
+.zone-forwards .zone-dest {
+	display: flex;
+	flex-direction: column;
+}
 
 /* 网络状态卡片 */
 .ifacebox {
@@ -879,13 +1310,51 @@ div:has(> .ifacebox[style*="width: 100px"]) {
 
 .ifacebox-body { padding: 6px 8px; line-height: 20px; }
 
-/* 接口徽标：图标与文字并排，避免重叠 */
+.ifacebox-descr {
+	display: block;
+	font-weight: normal;
+	font-size: 11px;
+	opacity: .75;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+#cbi-network-interface .ifacebox-body {
+	white-space: normal;
+}
+
+#cbi-network-interface .ifacebox img {
+	width: 24px;
+	height: 24px;
+}
+
+/* 接口徽标：图标与文字并排，避免重叠（唯一定义） */
 .ifacebadge {
 	display: inline-flex;
 	align-items: center;
 	gap: 3px;
 	padding: 0 5px;
 	line-height: 18px;
+	font-size: 11px;
+	border: 1px solid #B9C6CF;
+	background: #EEF3F6;
+	color: #34505F;
+	border-radius: var(--ont-radius);
+	margin: 1px 2px 1px 0;
+	white-space: nowrap;
+	cursor: default;
+}
+
+.ifacebadge.large {
+	padding: 4px 8px;
+	line-height: 20px;
+	font-size: 12px;
+}
+
+.ifacebadge-active {
+	border-color: var(--ont-focus-border);
+	font-weight: bold;
 }
 
 .ifacebadge img,
@@ -903,8 +1372,13 @@ div:has(> .ifacebox[style*="width: 100px"]) {
 .ifacebox-body > span { display: inline-block; margin: 1px 6px 1px 0; }
 .ifacebox-body .ifacebadge { margin: 2px 4px 2px 0; }
 
-.network-status-table { width: 100%; }
-.network-status-table .ifacebox { margin: 0 0 8px; }
+.network-status-table {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	width: 100%;
+}
+.network-status-table .ifacebox { margin: 0 0 8px; flex: 1 1 auto; }
 
 /* 进度条 */
 .progress, .cbi-progressbar {
@@ -985,7 +1459,29 @@ body.modal-overlay-active #modal_overlay {
 
 .modal .cbi-section, .cbi-modal .cbi-section { margin: 10px; }
 
-.modal .button-row, .cbi-modal .button-row { padding: 8px 10px; border-top: 1px solid var(--ont-border-l); text-align: right; }
+/* 弹窗按钮行：左取消 / 右确认 */
+.modal .button-row, .cbi-modal .button-row {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 8px 10px;
+	border-top: 1px solid var(--ont-border-l);
+}
+
+.modal .button-row > button:first-of-type,
+.cbi-modal .button-row > button:first-of-type {
+	margin-right: auto;
+}
+
+/* UCI 变更 / 通用模态允许更宽 */
+#modal_overlay > .modal.uci-dialog,
+#modal_overlay > .modal.cbi-modal,
+.modal.uci-dialog,
+.modal.cbi-modal {
+	max-width: 900px;
+}
 
 .modal .close, .cbi-modal .close {
 	position: absolute;
@@ -1007,7 +1503,7 @@ body.modal-overlay-active #modal_overlay {
 	display: inline-flex;
 	align-items: stretch;
 	position: relative;
-	height: 24px;
+	height: var(--ont-control-h);
 	min-width: 160px;
 	max-width: 400px;
 	padding: 0;
@@ -1021,6 +1517,8 @@ body.modal-overlay-active #modal_overlay {
 }
 
 .cbi-dropdown:hover { border-color: #7E7E7E; }
+
+.cbi-dropdown img { max-height: 1.4em; width: auto; }
 
 .cbi-dropdown > ul {
 	display: flex;
@@ -1040,7 +1538,7 @@ body.modal-overlay-active #modal_overlay {
 	flex-shrink: 1;
 	align-items: center;
 	align-self: center;
-	line-height: 22px;
+	line-height: calc(var(--ont-control-h) - 2px);
 	padding: 0 5px;
 	color: inherit;
 	box-sizing: border-box;
@@ -1063,7 +1561,11 @@ body.modal-overlay-active #modal_overlay {
 .cbi-dropdown[empty] > ul > li:not([hidden]):not(.hidden) { display: block !important; }
 
 .cbi-dropdown > ul > li > form { display: none; }
-.cbi-dropdown > ul > li img { vertical-align: middle; margin-right: 3px; max-height: 16px; }
+.cbi-dropdown > ul > li img { vertical-align: middle; margin-right: 3px; }
+
+/* 预览列表（UICombobox）：默认隐藏，展开时显示 */
+.cbi-dropdown > ul.preview { display: none; }
+.cbi-dropdown[open] > ul.preview { display: flex; }
 
 /* 箭头 */
 .cbi-dropdown > .open,
@@ -1086,21 +1588,71 @@ body.modal-overlay-active #modal_overlay {
 .cbi-dropdown.cbi-button {
 	min-width: 0;
 	height: auto;
+	min-height: var(--ont-control-h);
 	max-width: none;
 	padding: 0 2px 0 8px;
-	border: 1px solid #9B9B9B;
-	background: linear-gradient(#FDFDFD, #E4E4E4);
+	border: 1px solid var(--ont-btn-border);
+	background: var(--ont-btn-bg);
+	background-size: 100% 100%;
 	font-size: 12px;
 	vertical-align: middle;
 }
 
+/* 主动作区：主按钮配色 */
 .cbi-dropdown.btn.cbi-button-apply,
+.cbi-dropdown.btn.cbi-button-positive,
+.cbi-dropdown.btn.cbi-button-save,
 .cbi-dropdown.btn.important,
-.cbi-dropdown.cbi-button.cbi-button-apply {
-	background: linear-gradient(#FFA04A, #EF8218);
-	border-color: #C96A0C;
-	color: #FFF;
+.cbi-dropdown.cbi-button.cbi-button-apply,
+.cbi-dropdown.cbi-button.cbi-button-positive,
+.cbi-dropdown.cbi-button.cbi-button-save,
+.cbi-dropdown.cbi-button.important {
+	background: var(--ont-btn-primary-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-primary-border);
+	color: var(--ont-btn-primary-color);
 	font-weight: bold;
+}
+
+.cbi-dropdown.btn.cbi-button-apply:hover,
+.cbi-dropdown.btn.cbi-button-positive:hover,
+.cbi-dropdown.btn.cbi-button-save:hover,
+.cbi-dropdown.btn.important:hover,
+.cbi-dropdown.cbi-button.cbi-button-apply:hover,
+.cbi-dropdown.cbi-button.cbi-button-positive:hover,
+.cbi-dropdown.cbi-button.cbi-button-save:hover,
+.cbi-dropdown.cbi-button.important:hover {
+	background: var(--ont-btn-primary-hover-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-primary-hover-border);
+	color: var(--ont-btn-primary-hover-color);
+}
+
+/* 危险拆分按钮（如「未检查应用」btn cbi-button cbi-button-negative important）
+ * 必须排在 .important 之后，确保红色不被主色覆盖 */
+.cbi-dropdown.btn.cbi-button-negative,
+.cbi-dropdown.btn.cbi-button-remove,
+.cbi-dropdown.btn.danger,
+.cbi-dropdown.btn.error,
+.cbi-dropdown.cbi-button.cbi-button-negative,
+.cbi-dropdown.cbi-button.cbi-button-remove {
+	background: var(--ont-btn-danger-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-danger-border);
+	color: var(--ont-btn-danger-color);
+	font-weight: bold;
+}
+
+.cbi-dropdown.btn.cbi-button-negative:hover,
+.cbi-dropdown.btn.cbi-button-remove:hover,
+.cbi-dropdown.btn.danger:hover,
+.cbi-dropdown.btn.error:hover,
+.cbi-dropdown.cbi-button.cbi-button-negative:hover,
+.cbi-dropdown.cbi-button.cbi-button-remove:hover {
+	background: var(--ont-btn-danger-hover-bg);
+	background-size: 100% 100%;
+	border-color: var(--ont-btn-danger-hover-border);
+	color: var(--ont-btn-danger-hover-color);
 }
 
 .cbi-dropdown.btn > ul,
@@ -1112,7 +1664,7 @@ body.modal-overlay-active #modal_overlay {
 .cbi-dropdown.btn > ul:not(.dropdown) > li,
 .cbi-dropdown.cbi-button > ul:not(.dropdown) > li {
 	padding: 0 4px;
-	line-height: 22px;
+	line-height: calc(var(--ont-control-h) - 2px);
 	border: 0;
 	color: inherit;
 	flex-grow: 0;
@@ -1124,8 +1676,16 @@ body.modal-overlay-active #modal_overlay {
 	display: flex !important;
 }
 
+/* 箭头区：左侧分隔线 + 对称内边距，与主动作区分隔 */
 .cbi-dropdown.btn > .open,
-.cbi-dropdown.cbi-button > .open,
+.cbi-dropdown.cbi-button > .open {
+	padding: 0 6px;
+	margin-left: 2px;
+	width: auto;
+	color: inherit;
+	border-left: 1px solid currentColor;
+}
+
 .cbi-dropdown.btn > .more,
 .cbi-dropdown.cbi-button > .more {
 	padding: 0 4px;
@@ -1136,6 +1696,12 @@ body.modal-overlay-active #modal_overlay {
 .cbi-dropdown.btn > .open .dropdown,
 .cbi-dropdown.cbi-button > .open .dropdown {
 	color: #000;
+}
+
+/* 按钮加载态时清零主文字区多余左边距 */
+.cbi-dropdown.btn.spinning > ul:not(.dropdown),
+.cbi-dropdown.cbi-button.spinning > ul:not(.dropdown) {
+	margin: 0 !important;
 }
 
 /* 未展开时不占位 */
@@ -1166,7 +1732,6 @@ body.modal-overlay-active #modal_overlay {
 	display: block !important;
 	position: absolute;
 	top: 100%;
-	left: -1px;
 	min-width: calc(100% + 2px);
 	margin: 0;
 	padding: 0;
@@ -1179,6 +1744,22 @@ body.modal-overlay-active #modal_overlay {
 	overflow-y: auto;
 	overflow-x: hidden;
 	box-sizing: border-box;
+}
+
+/* 右对齐容器内的下拉菜单不得溢出视口（必须位于 [open] 规则之后且权重不低于它） */
+.cbi-page-actions .cbi-dropdown > ul.dropdown,
+.td.cbi-section-actions .cbi-dropdown > ul.dropdown,
+.cbi-section-actions .cbi-dropdown > ul.dropdown,
+.modal .button-row .cbi-dropdown > ul.dropdown,
+.right .cbi-dropdown > ul.dropdown,
+.cbi-page-actions .cbi-dropdown[open] > ul.dropdown:not([hidden]):not(.hidden),
+.td.cbi-section-actions .cbi-dropdown[open] > ul.dropdown:not([hidden]):not(.hidden),
+.cbi-section-actions .cbi-dropdown[open] > ul.dropdown:not([hidden]):not(.hidden),
+.modal .button-row .cbi-dropdown[open] > ul.dropdown:not([hidden]):not(.hidden),
+.right .cbi-dropdown[open] > ul.dropdown:not([hidden]):not(.hidden) {
+	left: auto;
+	right: -1px;
+	min-width: calc(100% + 2px);
 }
 
 .cbi-dropdown[open] > ul.dropdown > li:not([hidden]):not(.hidden) {
@@ -1198,13 +1779,13 @@ body.modal-overlay-active #modal_overlay {
 
 .cbi-dropdown[open] > ul.dropdown > li:hover,
 .cbi-dropdown[open] > ul.dropdown > li.focus {
-	background: #FDEBD8;
+	background: var(--ont-dropdown-hover-bg);
 	color: #000;
 }
 
 .cbi-dropdown[open] > ul.dropdown > li[selected] {
-	background: var(--ont-orange);
-	color: #FFF;
+	background: var(--ont-dropdown-selected-bg);
+	color: var(--ont-dropdown-selected-color);
 	font-weight: bold;
 }
 
@@ -1223,44 +1804,98 @@ body.modal-overlay-active #modal_overlay {
 	box-sizing: border-box;
 }
 
-/* 动态列表 */
-.cbi-dynlist { display: inline-block; width: 100%; }
+/* 动态列表（UIDynamicList） */
+.cbi-dynlist {
+	display: inline-flex;
+	flex-direction: column;
+	width: 100%;
+	min-height: var(--ont-control-h);
+}
+
 .cbi-dynlist > .item {
 	border: 1px solid var(--ont-border-l);
 	background: #FAFAFA;
-	padding: 2px 4px;
+	padding: 2px 2em 2px 4px;
 	margin: 2px 0;
 	display: flex;
 	align-items: center;
 	gap: 6px;
+	position: relative;
+	overflow: hidden;
+	word-break: break-all;
+	cursor: move;            /* 拖拽排序 */
+	user-select: text;
 }
 
-.cbi-dynlist > .item > span { flex: 1 1 auto; word-break: break-all; }
+/* 纯 CSS 删除按钮（对齐上游 bootstrap/cascade.css） */
+.cbi-dynlist > .item::after {
+	content: "×";
+	position: absolute;
+	display: inline-flex;
+	align-items: center;
+	top: -1px;
+	right: -1px;
+	bottom: -1px;
+	padding: 0 6px;
+	border: 1px solid var(--ont-border-l);
+	border-radius: 0 var(--ont-radius) var(--ont-radius) 0;
+	background: #FAFAFA;
+	font-weight: bold;
+	color: #C44;
+	pointer-events: auto;
+}
+
+/* 拖拽反馈 */
+.cbi-dynlist > .item.drag-over {
+	border-top: 1px solid var(--ont-focus-border);
+}
+
+.cbi-dynlist > .item.dragging {
+	opacity: .5;
+}
+
+.cbi-dynlist > .item > span { flex: 1 1 auto; word-break: break-all; pointer-events: none; }
 .cbi-dynlist > .item > .btn { flex: 0 0 auto; }
+.cbi-dynlist > .add-item > .cbi-input-text.drag-over,
+.cbi-dynlist > .add-item > .cbi-button-add.drag-over {
+	border-top: 1px solid var(--ont-focus-border);
+}
 
 /* 面包屑 */
 .breadcrumb { margin: 0; padding: 0; list-style: none; }
 .breadcrumb li { display: inline; }
 .breadcrumb li + li::before { content: "›"; padding: 0 4px; color: #999; }
 
-/* 加载动画 */
-.spinning {
-	padding: 40px 0;
+/* 加载动画
+ * 页面级加载块（#view / #maincontent 的首个子块）居中展示；
+ * 通用 .spinning（含 .btn.spinning、.cbi-button.spinning、.cbi-dropdown.btn.spinning）
+ * 只在左侧留出旋转图标位，绝不撑高按钮。 */
+#view > div.spinning:first-child,
+#maincontent > div.spinning:first-child {
+	display: table;
+	margin: 12vh auto;
+	padding-left: 28px !important;
 	text-align: center;
 	color: #666;
-	font-size: 12px;
+}
+
+.spinning {
+	position: relative;
+	padding-left: 28px !important;
 }
 
 .spinning::before {
 	content: "";
-	display: inline-block;
-	width: 14px;
-	height: 14px;
-	margin-right: 8px;
-	vertical-align: -2px;
-	border: 2px solid #C7D6DF;
-	border-top-color: var(--ont-orange);
+	position: absolute;
+	left: 6px;
+	top: calc(50% - 8px);
+	width: 16px;
+	height: 16px;
+	border: 2px solid currentColor;
+	border-top-color: transparent;
 	border-radius: 50%;
+	opacity: .55;
+	pointer-events: none;
 	animation: ont-spin .8s linear infinite;
 }
 
@@ -1293,8 +1928,88 @@ body.modal-overlay-active #modal_overlay {
 .cbi-filebrowser { border: 1px solid #BBB; background: #FFF; padding: 4px; }
 
 /* UCI 变更对话框 */
-.uci-dialog .uci-change-list { border: 1px solid var(--ont-border); max-height: 240px; overflow: auto; }
-.uci-dialog .uci-change-legend { color: #666; font-size: 11px; }
+.uci-change-list {
+	border: 1px solid var(--ont-border);
+	max-height: 240px;
+	overflow: auto;
+	line-height: 170%;
+	white-space: pre;
+	padding: 4px 6px;
+}
+
+.uci-dialog div > del,
+.uci-dialog div > ins,
+.uci-dialog div > var {
+	margin-bottom: 2px;
+	border: 1px solid var(--ont-border);
+	line-height: 15px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	padding: 2px;
+	position: relative;
+	background-color: #F4F4F4;
+}
+
+.uci-dialog div > ins {
+	background-color: #E8F6EC;
+	border-color: #7FBF95;
+}
+
+.uci-dialog div > del {
+	background-color: #FCEDEB;
+	border-color: #DE9A92;
+}
+
+.uci-dialog var > ins {
+	background-color: #E8F6EC;
+}
+
+.uci-dialog var > del {
+	background-color: #FCEDEB;
+}
+
+.uci-change-list > var > * {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.uci-dialog del,
+.uci-dialog ins,
+.uci-dialog var {
+	text-decoration: none;
+	font-family: "DejaVu Sans Mono", Consolas, monospace;
+	font-style: normal;
+	color: var(--ont-text);
+	display: block;
+}
+
+.uci-change-legend {
+	display: flex;
+	flex-wrap: wrap;
+	color: #666;
+	font-size: 11px;
+}
+
+.uci-change-legend-label {
+	flex-basis: 150px;
+	margin: 2px;
+	display: flex;
+	align-items: center;
+}
+
+.uci-change-legend-label > ins,
+.uci-change-legend-label > del,
+.uci-change-legend-label > var {
+	margin-right: 4px;
+	width: 16px;
+	height: 16px;
+	display: flex;
+}
+
+.uci-change-legend-label > * > * {
+	flex-basis: 100%;
+	padding: 1px;
+}
 
 /* 响应式：窄屏收起侧栏 */
 @media (max-width: 900px) {
@@ -1474,17 +2189,17 @@ html[data-ct-skin="unicom"] #loginbox .login-message.warning { color: #ad173f; }
 .inline { display: inline; }
 .pull-right { float: right; }
 #indicators { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
-#indicators > span { padding: 0 6px; background: #fff4dc; border: 1px solid #b76a16; color: #713c00; line-height: 22px; }
+#indicators > span { padding: 0 6px; background: var(--ont-indicator-bg); border: 1px solid var(--ont-indicator-border); color: var(--ont-indicator-color); line-height: 22px; }
 #indicators > span[data-clickable] { cursor: pointer; text-decoration: underline; }
 #indicators > span[data-style="inactive"] { opacity: .6; }
 #userbar { gap: 12px; }
 #leftmenu ul { list-style: none; padding: 0 0 0 10px; margin: 6px 0 0; }
 #leftmenu ul li { padding: 5px 0; }
-#leftmenu a[aria-current="page"] { color: #b54b00; font-weight: bold; }
+#leftmenu a[aria-current="page"] { color: var(--ont-active-link); font-weight: bold; }
 #leftmenu > li.active > a[aria-current="page"] { color: #fff; }
 #leftmenu li.menu-branch > a { font-weight: bold; }
 #leftmenu ul a { white-space: normal; overflow-wrap: anywhere; }
-a:focus-visible, button:focus-visible { outline: 2px solid #0b4fa8; outline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ont-focus-outline); outline-offset: 2px; }
 @media (max-width: 900px) {
   #userbar .prov { display: none; }
   #userbar { padding: 0 8px; gap: 6px; }
@@ -1505,7 +2220,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #0b4fa8; outline-offs
  opacity: .6; pointer-events: none; cursor: default;
 }
 .cbi-dropdown input.create-item-input { width: 100%; min-width: 0; box-sizing: border-box; }
-.cbi-select { display: inline-block; position: relative; max-width: 100%; height: 22px; }
+.cbi-select { display: inline-block; position: relative; max-width: 100%; height: var(--ont-control-h); }
 .cbi-select select { height: 100%; width: 100%; max-width: 100%; }
 .cbi-checkbox, .cbi-radio { display: inline-flex; align-items: center; }
 .cbi-filebrowser { display: none; flex-direction: column; min-width: 0; max-width: 100%; }
@@ -1518,14 +2233,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid #0b4fa8; outline-offs
 .cbi-filebrowser .upload { display: flex; flex-wrap: wrap; gap: 4px; }
 .cbi-filebrowser .upload > div { flex: 1 1 160px; min-width: 0; }
 .cbi-filebrowser .upload input { max-width: 100%; }
-.open-file-browser { max-width: 100%; height: auto; min-height: 24px; white-space: normal; overflow-wrap: anywhere; }
+.open-file-browser { max-width: 100%; height: auto; min-height: var(--ont-control-h); white-space: normal; overflow-wrap: anywhere; }
 .cbi-dynlist > .add-item { display: flex; align-items: center; gap: 4px; }
 .cbi-dynlist > .add-item > input { min-width: 0; flex: 1 1 auto; }
 body.modal-overlay-active { overflow: hidden; }
 
 /* Appearance controls stay outside plugin forms. */
 .ct-wordmark,.ct-brand-unicom,.ct-brand-mobile,.ct-nav-icon { display:none; }
-#ct-appearance { position:sticky; top:0; z-index:950; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; padding:5px 10px; background:#f5f6f7; border-bottom:1px solid #ddd; min-height:36px; font:12px/1.5 Arial,"PingFang SC",sans-serif; color:#333; }
+#ct-appearance { position:sticky; top:0; z-index:800; display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px; padding:5px 10px; background:#f5f6f7; border-bottom:1px solid #ddd; min-height:36px; font:12px/1.5 Arial,"PingFang SC",sans-serif; color:#333; }
 #ct-appearance select,#ct-appearance button { font:inherit; color:#222; border:1px solid #aaa; border-radius:2px; background:#fff; height:26px; padding:2px 7px; width:auto; }
 #ct-appearance select { min-width:94px; }
 #ct-appearance button { cursor:pointer; }

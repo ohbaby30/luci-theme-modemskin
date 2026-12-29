@@ -1,4 +1,31 @@
 /* ModemSkin · Telecom appearance. MIT. */
+/* 电信皮肤：显式声明语义变量（与 cascade 默认一致），三皮肤对照清晰 */
+html[data-ct-skin="telecom"] {
+	--ont-focus-border: #EF8218;
+	--ont-focus-ring: #F6BE84;
+	--ont-focus-outline: #0B4FA8;
+	--ont-selection-bg: #FFD9AE;
+	--ont-active-link: #B54B00;
+	--ont-nav-hover: #F0422A;
+	--ont-btn-primary-bg: linear-gradient(#FFA04A, #EF8218);
+	--ont-btn-primary-hover-bg: linear-gradient(#FFB268, #F08A24);
+	--ont-btn-primary-border: #C96A0C;
+	--ont-btn-primary-hover-border: #B25F0A;
+	--ont-btn-primary-color: #FFF;
+	--ont-btn-primary-hover-color: #FFF;
+	--ont-btn-positive-bg: var(--ont-btn-primary-bg);
+	--ont-btn-positive-hover-bg: var(--ont-btn-primary-hover-bg);
+	--ont-btn-positive-border: var(--ont-btn-primary-border);
+	--ont-btn-positive-hover-border: var(--ont-btn-primary-hover-border);
+	--ont-btn-positive-color: var(--ont-btn-primary-color);
+	--ont-btn-positive-hover-color: var(--ont-btn-primary-hover-color);
+	--ont-dropdown-hover-bg: #FDEBD8;
+	--ont-dropdown-selected-bg: #EF8218;
+	--ont-dropdown-selected-color: #FFF;
+	--ont-indicator-bg: #FFF4DC;
+	--ont-indicator-border: #B76A16;
+	--ont-indicator-color: #713C00;
+}
 html[data-ct-skin="telecom"] #gwhead { background: #fff url(img/framelogo.jpg) no-repeat left top; background-size: 100% 100%; }
 html[data-ct-skin="telecom"] #topmenu > li > a { background: var(--ont-orange) url(img/back_button.jpg) no-repeat center top; background-size:100% 17px; }
 html[data-ct-skin="telecom"] #topmenu > li.active > a { background: var(--ont-blue) url(img/selected_button.jpg) no-repeat center top; background-size:100% 17px; }
