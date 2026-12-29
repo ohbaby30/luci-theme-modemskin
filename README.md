@@ -6,14 +6,14 @@
 
 **为 OpenWrt / ImmortalWrt 打造的三运营商光猫伪装风格 LuCI 主题**
 
-一套主题内置中国电信、中国联通、中国移动三套光猫外观，右上角无刷新秒切预览，原生适配 ucode LuCI（23.05–25.12），同时提供 IPK 与 APK 双格式安装包。
+一套主题内置中国电信、中国联通、中国移动三套光猫外观，支持右上角无刷新即时切换预览，原生适配 ucode LuCI（23.05–25.12），同时提供 IPK 与 APK 双格式安装包。
 
 [![Release](https://img.shields.io/github/v/release/ohbaby30/luci-theme-modemskin?style=flat-square&label=Release&color=2E8FC0)](https://github.com/ohbaby30/luci-theme-modemskin/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/ohbaby30/luci-theme-modemskin/total?style=flat-square&label=Downloads&color=F08030)](https://github.com/ohbaby30/luci-theme-modemskin/releases)
 [![OpenWrt / ImmortalWrt](https://img.shields.io/badge/OpenWrt%20%2F%20ImmortalWrt-23.05%2B%20ucode-00B5E2?style=flat-square)](#兼容性)
 [![License](https://img.shields.io/github/license/ohbaby30/luci-theme-modemskin?style=flat-square&label=License&color=5CB6C9)](LICENSE)
 
-[界面预览](#界面预览) · [为什么做 ModemSkin](#为什么做-modemskin) · [功能特性](#功能特性) · [兼容性](#兼容性) · [安装](#安装) · [使用](#使用) · [常见问题](#常见问题)
+[界面预览](#界面预览) · [项目定位](#项目定位) · [功能特性](#功能特性) · [兼容性](#兼容性) · [安装](#安装) · [使用](#使用) · [常见问题](#常见问题)
 
 <br>
 
@@ -32,11 +32,11 @@
 
 <div align="center"><sub>点击图片可查看大图。界面由主题实际模板与样式生成，设备信息为示例数据。</sub></div>
 
-## 为什么做 ModemSkin
+## 项目定位
 
-很多家庭软路由或旁路由只希望管理后台尽量低调、贴近普通运营商光猫的观感，日常维护自然不显眼，同时也方便习惯传统光猫界面的用户上手。
+针对需要将软路由或旁路由管理界面保持为常规运营商光猫观感的使用场景，ModemSkin 在还原传统光猫交互布局的同时，提供低调一致的日常运维体验。
 
-相比仅提供电信外观的上游 [luci-theme-ctmodem](https://github.com/hakureiyuyuko/luci-theme-ctmodem)，ModemSkin 扩展为电信 / 联通 / 移动三网一体化主题，原生面向 OpenWrt / ImmortalWrt 23.05–25.12 的 ucode LuCI 打造，提供 IPK 与 APK 双格式安装包，并补齐了无刷新预览与卸载自动回退。
+相比仅提供电信外观的上游 [luci-theme-ctmodem](https://github.com/hakureiyuyuko/luci-theme-ctmodem)，ModemSkin 扩展为电信 / 联通 / 移动三网一体化主题，原生面向 OpenWrt / ImmortalWrt 23.05–25.12 的 ucode LuCI 构建，提供 IPK 与 APK 双格式安装包，并完善了无刷新实时预览与卸载自动回退机制。
 
 ## 功能特性
 
@@ -45,7 +45,7 @@
 - **完整导航**　按 LuCI 菜单与账号权限生成，兼容 JS 页面和 Lua / CBI 页面。
 - **登录验证**　支持 LuCI 登录验证插件提供的验证码等附加字段。
 - **响应式布局**　适配桌面与手机，覆盖常见表单、日志和下拉组件。
-- **轻量与安全回退**　零常驻进程、外观资源按需加载；卸载时自动回退至其他可用主题，避免后台失联。
+- **轻量与安全回退**　零常驻进程、外观资源按需加载；卸载时自动回退至其他可用主题，避免管理界面无法访问。
 
 ## 兼容性
 
@@ -87,7 +87,7 @@ command -v apk opkg
    ```
 
    <details>
-   <summary>也可以直接在路由器终端用 <code>wget</code> 下载到 <code>/tmp/</code></summary>
+   <summary>在路由器终端直接下载安装包至 <code>/tmp/</code></summary>
 
    从 [Releases](https://github.com/ohbaby30/luci-theme-modemskin/releases/latest) 复制对应安装包的下载链接，在路由器终端执行：
 
@@ -101,7 +101,7 @@ command -v apk opkg
 
 5. 进入 **系统 → 系统 → 语言和界面**，将主题设为 **ModemSkin**，保存并应用。
 
-更新时上传新安装包并执行同一条安装命令即可，已保存的外观设置会自动保留。
+升级时上传新版安装包并执行上述安装命令即可，已保存的外观配置会自动保留。
 
 ## 使用
 

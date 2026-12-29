@@ -13,7 +13,7 @@ One theme with three authentic ISP optical-modem skins (China Telecom, China Uni
 [![OpenWrt / ImmortalWrt](https://img.shields.io/badge/OpenWrt%20%2F%20ImmortalWrt-23.05%2B%20ucode-00B5E2?style=flat-square)](#compatibility)
 [![License](https://img.shields.io/github/license/ohbaby30/luci-theme-modemskin?style=flat-square&label=License&color=5CB6C9)](LICENSE)
 
-[Preview](#preview) · [Why ModemSkin](#why-modemskin) · [Features](#features) · [Compatibility](#compatibility) · [Installation](#installation) · [Usage](#usage) · [FAQ](#faq)
+[Preview](#preview) · [Overview](#overview) · [Features](#features) · [Compatibility](#compatibility) · [Installation](#installation) · [Usage](#usage) · [FAQ](#faq)
 
 <br>
 
@@ -32,9 +32,9 @@ One theme with three authentic ISP optical-modem skins (China Telecom, China Uni
 
 <div align="center"><sub>Click any screenshot to view full size. Rendered directly from real theme templates and stylesheets with sample device data.</sub></div>
 
-## Why ModemSkin
+## Overview
 
-If you run OpenWrt or ImmortalWrt on a home gateway or side router, you may prefer a low-profile admin UI that blends in like a standard ISP optical modem rather than a developer dashboard.
+Designed for OpenWrt and ImmortalWrt deployments that benefit from a low-profile management interface resembling a standard ISP optical modem, ModemSkin delivers a familiar gateway layout for everyday administration.
 
 Building on the Telecom-only upstream [luci-theme-ctmodem](https://github.com/hakureiyuyuko/luci-theme-ctmodem), ModemSkin expands to all three Chinese carriers (Telecom, Unicom, and Mobile), targets modern ucode LuCI (OpenWrt / ImmortalWrt 23.05–25.12) with both IPK and APK packages, and adds zero-reload live preview plus safe theme fallback on removal.
 
@@ -56,7 +56,7 @@ Requires **ucode-based LuCI** (OpenWrt / ImmortalWrt 23.05 or newer). Legacy Lua
 | `opkg` | IPK | `luci-theme-modemskin_<version>_all.ipk` | 23.05, 24.10 |
 | `apk` | APK | `luci-theme-modemskin-<version>.apk` | 25.12, SNAPSHOT |
 
-Not sure which package manager your router uses? Run:
+To check which package manager your firmware uses, run:
 
 ```sh
 command -v apk opkg
@@ -64,7 +64,7 @@ command -v apk opkg
 
 ## Installation
 
-1. Download the matching `.ipk` or `.apk` package from [Releases](https://github.com/ohbaby30/luci-theme-modemskin/releases/latest) (optionally grab `SHA256SUMS` for checksum verification).
+1. Download the matching `.ipk` or `.apk` package from [Releases](https://github.com/ohbaby30/luci-theme-modemskin/releases/latest) (optionally download `SHA256SUMS` for checksum verification).
 2. Upload the package to `/tmp/` on your router and make sure only one ModemSkin package exists in `/tmp/`.
 3. *(Optional)* Verify the SHA-256 digest against the corresponding line in `SHA256SUMS`:
 
@@ -87,7 +87,7 @@ command -v apk opkg
    ```
 
    <details>
-   <summary>Or download directly to <code>/tmp/</code> on the router with <code>wget</code></summary>
+   <summary>Download directly to <code>/tmp/</code> on the router via <code>wget</code></summary>
 
    Copy the package asset URL from [Releases](https://github.com/ohbaby30/luci-theme-modemskin/releases/latest) and run:
 
