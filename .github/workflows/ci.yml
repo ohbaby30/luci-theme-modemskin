@@ -1,0 +1,53 @@
+# Pull request checks only. Package publishing stays in build-apk.yml.
+name: CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Syntax and asset build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check shell syntax
+        run: |
+          set -eu
+          sh -n scripts/*.sh
+          sh -n luci-theme-modemskin/root/etc/uci-defaults/30_luci-theme-modemskin
+          sh -n luci-theme-modemskin/root/usr/libexec/modemskin-pre-remove
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Check script and JSON syntax
+        run: |
+          set -eu
+          node --check scripts/prepare-assets.cjs
+          node --check scripts/write-checksums.cjs
+          node -e 'JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"))' \
+            luci-theme-modemskin/root/usr/share/rpcd/acl.d/luci-theme-modemskin.json
+
+      - name: Prepare assets and stage payload
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/modemskin-check"
+          mkdir -p "$out/tools" "$out/stage"
+          cp package.json package-lock.json "$out/tools/"
+          npm ci --prefix "$out/tools" --cache "$out/npm-cache" --no-audit --no-fund
+          node scripts/prepare-assets.cjs "$out/assets" "$out/tools/node_modules/esbuild"
+          sh scripts/stage-theme.sh "$out/assets" "$out/stage"
